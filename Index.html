@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Question 💖</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ff5f9e, #ffc371);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    .box {
+        background: rgba(0,0,0,0.35);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(255,0,150,0.8);
+        animation: glow 2s infinite alternate;
+        z-index: 2;
+    }
+
+    @keyframes glow {
+        from { box-shadow: 0 0 20px #ff69b4; }
+        to { box-shadow: 0 0 40px #ff1493; }
+    }
+
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 10px #000;
+    }
+
+    button {
+        font-size: 1.2em;
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        background: #ff1493;
+        color: white;
+        box-shadow: 0 0 10px #fff;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px #fff;
+    }
+
+    .message {
+        font-size: 2em;
+        display: none;
+        animation: pop 1s ease-in-out forwards;
+        text-shadow: 3px 3px 15px #000;
+        z-index: 2;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Flying hearts */
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 24px;
+        animation: fly 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes fly {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-110vh) scale(1.8);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="box" id="questionBox">
+    <h1>💌 Do you love Akib? 💌</h1>
+    <button onclick="sayLove()">Yes ❤️</button>
+    <button onclick="sayLove()">Yes 😘</button>
+</div>
+
+<div class="box message" id="loveMessage">
+    ✨ I LOVE YOU TOO RUHI ✨<br><br>
+    💖💖💖💘💞💗💓💝<br>
+    ❤️🖤❤️🖤❤️<br>
+    💋😘😍🥰💕
+</div>
+
+<script>
+function sayLove() {
+    document.getElementById("questionBox").style.display = "none";
+    document.getElementById("loveMessage").style.display = "block";
+}
+
+// Create flying hearts
+const hearts = ["❤️","💖","💘","💝","💕","💗","💓"];
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}, 300);
+</script>
+
+</body>
+</html>
